@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+<main id="main">
+  <section id="home" class="hero">
+    <div class="hero-shade"></div>
+    <div class="container hero-content">
+      <p class="hero-kicker">午後的甜蜜時光</p>
+      <h1>一口香甜，<br>年年想念。</h1>
+      <p class="hero-description">現烤金黃餅皮，包裹滿滿幸福滋味。</p>
+      <div class="hero-actions"><a class="button button-solid" href="#menu">探索美味 <span aria-hidden="true">→</span></a><a class="button button-outline" href="#visit">來找我們</a></div>
+      <div class="hero-price">全品項 NT$20 <span></span> 買五送一</div>
+    </div>
+    <a class="scroll-cue" href="#about" aria-label="向下瀏覽">↓</a>
+  </section>
+  <section id="about" class="section about">
+    <div class="container about-grid reveal">
+      <div class="about-image"><img src="/images/about.webp" alt="紅豆餅在烤盤上製作的情境示意" loading="lazy" width="600" height="400"></div>
+      <div class="about-content">
+        <p class="section-label">OUR STORY</p>
+        <h2>用簡單的美味，<br>陪伴每一天。</h2>
+        <div class="accent-line"></div>
+        <p>{{ shop.story }}</p>
+        <p class="signature">年年來，日日暖。</p>
+      </div>
+    </div>
+  </section>
+  <section id="menu" class="section menu-section">
+    <div class="container">
+      <div class="section-heading reveal">
+        <p class="section-label">FRESH FROM THE GRIDDLE</p>
+        <h2>今天，想吃哪一味？</h2>
+        <p>六款經典口味，每個只要 NT$20。</p>
+      </div>
+      <div class="menu-grid">
+        {% for product in products %}
+        <article class="product-card reveal">
+          <div class="product-image">
+            <img src="{{ product.image }}" alt="{{ product.name }}紅豆餅切面示意" loading="lazy" width="600" height="400">
+            {% if product in recommended %}<span class="recommend">人氣推薦</span>{% endif %}
+          </div>
+          <div class="product-body">
+            <p class="product-en">{{ product.english }}</p>
+            <div class="product-title"><h3>{{ product.name }}</h3><span class="price">NT$<strong>{{ product.price }}</strong></span></div>
+            <p>{{ product.description }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+  <section id="offer" class="offer">
+    <div class="container offer-grid reveal">
+      <div class="offer-photo"><img src="/images/offer.webp" alt="金黃紅豆餅形象照" loading="lazy" width="600" height="400"></div>
+      <div class="offer-content">
+        <p class="section-label">SHARE SOMETHING SWEET</p>
+        <h2>買五送一</h2>
+        <p class="offer-price">6 個 <strong>100</strong> 元</p>
+        <p>任選口味，自由混搭。<br>把甜蜜分享給身邊的人。</p>
+        <a href="#visit" class="button button-cream">查看攤位資訊 <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+  <section id="visit" class="section visit">
+    <div class="container">
+      <div class="section-heading reveal"><p class="section-label">COME SAY HI</p><h2>午後，來吃個紅豆餅。</h2></div>
+      <div class="visit-grid reveal">
+        <div class="visit-card">
+          <div class="visit-title"><h3>營業時間</h3><span id="business-status" class="status {{ 'is-open' if opened else 'is-closed' }}" data-timezone="{{ shop.timezone }}" data-days="{{ shop.opening_days|join(',') }}" data-start="{{ shop.opening_time }}" data-end="{{ shop.closing_time }}" role="status" aria-live="polite">{{ '營業中' if opened else '休息中' }}</span></div>
+          <dl><div><dt>星期一至星期五</dt><dd>{{ shop.opening_time }} – {{ shop.closing_time }}</dd></div><div><dt>星期六、星期日</dt><dd>公休</dd></div></dl>
+          <p class="small-note">依台灣時間顯示，未納入國定假日及臨時公休。</p>
+        </div>
+        <div class="visit-card">
+          <h3>攤位資訊</h3>
+          <address>{{ shop.address }}</address>
+          <p class="contact-template">{{ shop.phone }}<br>{{ shop.social }}</p>
+          <a href="{{ map_url }}" target="_blank" rel="noopener noreferrer" class="button button-solid">Google Maps 導航 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}

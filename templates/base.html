@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="年年來紅豆餅｜六種口味均一價20元，買五送一。高雄市三民區伍吉路87號，週一至週五14:00–18:00。">
+  <meta property="og:title" content="年年來紅豆餅">
+  <meta property="og:description" content="一口香甜，年年想念。全品項20元，任選六個100元。">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#f7f2e8">
+  <title>{{ shop.name }}｜{{ shop.slogan }}</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/css/style.css">
+  <script defer src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳至主要內容</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand" aria-label="年年來紅豆餅首頁">
+        <span class="seal" aria-hidden="true"><span>年年</span><span>來</span></span>
+        <span class="brand-name">年年來紅豆餅<small>NIANNIAN WHEEL CAKE</small></span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="開啟選單" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+      <nav id="site-nav" aria-label="主要導覽">
+        <a href="#about">品牌故事</a><a href="#menu">商品菜單</a><a href="#offer">優惠活動</a><a href="#visit" class="nav-visit">攤位資訊</a>
+      </nav>
+    </div>
+  </header>
+  {% block content %}{% endblock %}
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div><a class="brand footer-brand" href="#home"><span class="seal" aria-hidden="true"><span>年年</span><span>來</span></span><span class="brand-name">年年來紅豆餅</span></a><p>一口香甜，年年想念。</p></div>
+      <div><p>© 年年來紅豆餅</p><p class="disclaimer">學期作業展示網站｜圖片為 AI 生成示意，聯絡資訊待確認。</p></div>
+    </div>
+  </footer>
+</body>
+</html>

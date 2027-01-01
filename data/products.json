@@ -1,0 +1,8 @@
+[
+  {"id":"redbean","name":"經典紅豆","english":"Azuki","price":20,"description":"香甜綿密的紅豆內餡，熟悉的幸福滋味。","image":"/images/products/redbean.webp","recommended":true},
+  {"id":"custard","name":"香濃奶油","english":"Custard","price":20,"description":"滑順香濃的奶香，金黃餅皮裡的溫柔。","image":"/images/products/custard.webp","recommended":true},
+  {"id":"taro","name":"綿密芋頭","english":"Taro","price":20,"description":"細緻芋泥，微甜中帶著樸實香氣。","image":"/images/products/taro.webp","recommended":false},
+  {"id":"chocolate","name":"濃郁巧克力","english":"Chocolate","price":20,"description":"醇厚可可內餡，甜食愛好者的選擇。","image":"/images/products/chocolate.webp","recommended":false},
+  {"id":"cheese","name":"香濃起司","english":"Cheese","price":20,"description":"鹹香起司搭配酥香外皮，層次十足。","image":"/images/products/cheese.webp","recommended":false},
+  {"id":"radish","name":"古早味菜脯","english":"Preserved radish","price":20,"description":"帶著鹹香與爽脆口感的懷舊滋味。","image":"/images/products/radish.webp","recommended":false}
+]
